@@ -6,7 +6,10 @@ import { PortalScreen } from './screens/PortalScreen';
 import { DetailScreen } from './screens/DetailScreen';
 import { MatrixScreen } from './screens/MatrixScreen';
 import { BacklogScreen } from './screens/BacklogScreen';
-import { PlaceholderScreen } from './screens/PlaceholderScreen';
+import { SprintsScreen } from './screens/SprintsScreen';
+import { RoadmapScreen } from './screens/RoadmapScreen';
+import { ReleasesScreen } from './screens/ReleasesScreen';
+import { MetricsScreen } from './screens/MetricsScreen';
 
 export default function App() {
   const [activeScreen, setActiveScreen] = useState('portal');
@@ -129,36 +132,18 @@ export default function App() {
       )}
 
       {activeScreen === 'sprints' && (
-        <PlaceholderScreen
-          number={5}
-          title="Planeamento de Sprints & Carga"
-          description="Alocação de funcionalidades a Sprints e distribuição de carga pelas equipas."
-        />
+        <SprintsScreen features={features} onRefresh={loadData} />
       )}
 
       {activeScreen === 'roadmap' && (
-        <PlaceholderScreen
-          number={6}
-          title="Product Roadmap Visual"
-          description="Linha temporal de entregas, milestones e mapeamento de dependências."
-        />
+        <RoadmapScreen features={features} onOpenDetail={openFeatureDetail} />
       )}
 
       {activeScreen === 'releases' && (
-        <PlaceholderScreen
-          number={7}
-          title="Gestão de Releases"
-          description="Agrupamento de funcionalidades por versão e acompanhamento da percentagem de conclusão."
-        />
+        <ReleasesScreen features={features} onRefresh={loadData} />
       )}
 
-      {activeScreen === 'metrics' && (
-        <PlaceholderScreen
-          number={8}
-          title="Dashboard de Métricas"
-          description="Lead Time, Cycle Time, taxa de aprovação/rejeição e progresso do roadmap."
-        />
-      )}
+      {activeScreen === 'metrics' && <MetricsScreen />}
 
       {authOpen && (
         <AuthModal onClose={() => setAuthOpen(false)} onSuccess={handleAuthSuccess} />

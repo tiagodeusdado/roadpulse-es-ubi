@@ -85,6 +85,21 @@ export const api = {
     }),
   getMetrics: () => request('/metrics'),
   getSprints: () => request('/sprints'),
+  createSprint: (payload) =>
+    request('/sprints', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
   getReleases: () => request('/releases'),
+  createRelease: (payload) =>
+    request('/releases', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
   getDependencies: () => request('/dependencies'),
+  createDependency: (payload) =>
+    request('/dependencies', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
 };
